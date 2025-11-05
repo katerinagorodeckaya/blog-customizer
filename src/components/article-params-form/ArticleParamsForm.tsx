@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import clsx from 'clsx';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
@@ -75,9 +76,7 @@ export const ArticleParamsForm = ({
 		<>
 			<ArrowButton isOpen={isOpen} onClick={handleToggle} />
 			<aside
-				className={`${styles.container} ${
-					isOpen ? styles.container_open : ''
-				}`}>
+				className={clsx(styles.container, { [styles.container_open]: isOpen })}>
 				<form className={styles.form} onSubmit={handleApply}>
 					<Select
 						selected={formState.fontFamilyOption}
@@ -88,8 +87,6 @@ export const ArticleParamsForm = ({
 						title='Шрифт'
 					/>
 
-					<Separator />
-
 					<RadioGroup
 						name='fontSize'
 						options={fontSizeOptions}
@@ -99,8 +96,6 @@ export const ArticleParamsForm = ({
 						}
 						title='Размер шрифта'
 					/>
-
-					<Separator />
 
 					<Select
 						selected={formState.fontColor}
@@ -122,16 +117,13 @@ export const ArticleParamsForm = ({
 						title='Цвет фона'
 					/>
 
-					<Separator />
-
-					<RadioGroup
-						name='contentWidth'
-						options={contentWidthArr}
+					<Select
 						selected={formState.contentWidth}
+						options={contentWidthArr}
 						onChange={(option) =>
 							setFormState({ ...formState, contentWidth: option })
 						}
-						title='Ширина контента'
+						title='ШИРИНА КОНТЕНТА'
 					/>
 
 					<div className={styles.bottomContainer}>
