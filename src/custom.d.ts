@@ -27,3 +27,11 @@ declare module '*.module.sass' {
 	const classes: { [key: string]: string };
 	export default classes;
 }
+declare namespace JSX {
+	interface IntrinsicElements {
+		aside: React.DetailedHTMLProps<
+			React.HTMLAttributes<HTMLElement>,
+			HTMLElement
+		>;
+	}
+}
